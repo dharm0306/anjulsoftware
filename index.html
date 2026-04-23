@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anjul Software — Project, Services & Product Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d0e11;
+    --ink2: #2a2d35;
+    --muted: #6b7280;
+    --paper: #f8f7f4;
+    --surface: #ffffff;
+    --accent: #0052cc;
+    --accent2: #e8410a;
+    --accent3: #00a86b;
+    --border: #e4e2dc;
+    --grid: rgba(0,0,0,0.04);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ─── GRID BACKGROUND ─── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px;
+    height: 64px;
+    background: rgba(248,247,244,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    letter-spacing: -0.5px;
+    color: var(--ink);
+    text-decoration: none;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .logo-mark {
+    width: 28px; height: 28px;
+    background: var(--ink);
+    border-radius: 6px;
+    display: grid; place-items: center;
+  }
+  .logo-mark svg { width: 16px; height: 16px; }
+  .nav-links { display: flex; gap: 32px; align-items: center; }
+  .nav-links a {
+    font-size: 14px; font-weight: 400;
+    color: var(--muted); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-cta {
+    background: var(--ink) !important;
+    color: var(--paper) !important;
+    padding: 8px 20px !important;
+    border-radius: 6px;
+    font-weight: 500 !important;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--ink2) !important; }
+
+  /* ─── HERO ─── */
+  .hero {
+    position: relative; z-index: 1;
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 120px 48px 80px;
+    max-width: 1200px; margin: 0 auto;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--accent);
+    border: 1px solid rgba(0,82,204,0.25);
+    background: rgba(0,82,204,0.06);
+    padding: 5px 12px; border-radius: 100px;
+    margin-bottom: 32px;
+    width: fit-content;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 2s ease infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity:1; transform: scale(1); }
+    50% { opacity:0.5; transform: scale(1.4); }
+  }
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(48px, 7vw, 96px);
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -3px;
+    color: var(--ink);
+    max-width: 14ch;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+  h1 em { font-style: normal; color: var(--accent); }
+  .hero-sub {
+    font-size: 18px; font-weight: 300;
+    color: var(--muted); line-height: 1.7;
+    max-width: 520px;
+    margin-top: 28px;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+  .hero-actions {
+    display: flex; gap: 16px; align-items: center;
+    margin-top: 44px;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+  .btn-primary {
+    background: var(--ink); color: var(--paper);
+    padding: 14px 32px; border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px; font-weight: 500;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.18); }
+  .btn-outline {
+    color: var(--ink); background: transparent;
+    padding: 14px 28px; border-radius: 8px;
+    font-size: 15px; font-weight: 400;
+    text-decoration: none; border: 1.5px solid var(--border);
+    transition: border-color 0.15s, color 0.15s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-outline:hover { border-color: var(--ink); }
+
+  /* metrics strip */
+  .hero-metrics {
+    display: flex; gap: 48px;
+    margin-top: 80px; padding-top: 48px;
+    border-top: 1px solid var(--border);
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+  .metric-item h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 36px; font-weight: 700; color: var(--ink);
+    letter-spacing: -1px;
+  }
+  .metric-item p { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+  /* ─── SECTIONS BASE ─── */
+  section {
+    position: relative; z-index: 1;
+    padding: 100px 48px;
+    max-width: 1200px; margin: 0 auto;
+  }
+  .section-label {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--muted);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 700; letter-spacing: -1.5px;
+    line-height: 1.1; color: var(--ink);
+    max-width: 16ch;
+  }
+  .section-title em { font-style: normal; color: var(--accent); }
+  .section-desc {
+    font-size: 16px; font-weight: 300;
+    color: var(--muted); line-height: 1.8;
+    max-width: 500px; margin-top: 20px;
+  }
+
+  /* ─── SERVICES ─── */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 64px;
+    border: 2px solid var(--ink);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .service-card {
+    background: var(--surface);
+    padding: 40px 36px;
+    border-right: 1px solid var(--border);
+    transition: background 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card:nth-child(3n) { border-right: none; }
+  .service-card:hover { background: var(--ink); }
+  .service-card:hover .sc-icon,
+  .service-card:hover .sc-title,
+  .service-card:hover .sc-desc,
+  .service-card:hover .sc-link { color: var(--paper); }
+  .service-card:hover .sc-icon-bg { background: rgba(255,255,255,0.1); }
+  .sc-icon-bg {
+    width: 48px; height: 48px; border-radius: 10px;
+    background: var(--paper);
+    display: grid; place-items: center;
+    margin-bottom: 24px;
+    transition: background 0.2s;
+  }
+  .sc-icon { font-size: 22px; transition: color 0.2s; }
+  .sc-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px; font-weight: 700;
+    color: var(--ink); margin-bottom: 12px;
+    transition: color 0.2s;
+  }
+  .sc-desc {
+    font-size: 14px; color: var(--muted);
+    line-height: 1.7; transition: color 0.2s;
+  }
+  .sc-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 13px; font-weight: 500; color: var(--accent);
+    text-decoration: none; margin-top: 20px;
+    transition: color 0.2s;
+  }
+
+  /* ─── PROCESS ─── */
+  .process-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: start;
+    margin-top: 64px;
+  }
+  .process-steps { display: flex; flex-direction: column; gap: 0; }
+  .step {
+    display: flex; gap: 24px;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: padding-left 0.2s;
+  }
+  .step:hover { padding-left: 8px; }
+  .step-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px; font-weight: 700; color: var(--muted);
+    min-width: 28px; padding-top: 2px;
+  }
+  .step-content h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 17px; font-weight: 600; color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .step-content p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+  .process-visual {
+    background: var(--ink);
+    border-radius: 16px;
+    padding: 40px;
+    color: var(--paper);
+    position: sticky; top: 100px;
+  }
+  .pv-label { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 24px; }
+  .pv-board { display: flex; flex-direction: column; gap: 12px; }
+  .pv-col-head { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255,255,255,0.5); margin-bottom: 8px; }
+  .pv-cols { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+  .pv-col { display: flex; flex-direction: column; gap: 8px; }
+  .pv-task {
+    background: rgba(255,255,255,0.08);
+    border-radius: 6px; padding: 10px 12px;
+    font-size: 12px; color: rgba(255,255,255,0.8);
+    border-left: 3px solid transparent;
+  }
+  .pv-task.blue { border-color: #4d9fff; }
+  .pv-task.orange { border-color: #ff8c42; }
+  .pv-task.green { border-color: #4caf8a; }
+  .pv-task .tname { font-weight: 500; margin-bottom: 4px; }
+  .pv-task .tmeta { font-size: 10px; color: rgba(255,255,255,0.4); }
+  .pv-progress { margin-top: 24px; }
+  .prog-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 12px; color: rgba(255,255,255,0.6); }
+  .prog-bar { height: 4px; background: rgba(255,255,255,0.1); border-radius: 2px; overflow: hidden; }
+  .prog-fill { height: 100%; border-radius: 2px; background: #4d9fff; }
+
+  /* ─── PRODUCTS ─── */
+  .products-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 56px; }
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  .product-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 36px;
+    transition: box-shadow 0.2s, transform 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .product-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--card-accent, var(--accent));
+  }
+  .product-card:hover { transform: translateY(-4px); box-shadow: 0 20px 48px rgba(0,0,0,0.08); }
+  .product-card.featured { grid-column: span 2; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+  .pc-badge {
+    display: inline-block; font-size: 11px; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 4px;
+    margin-bottom: 20px;
+    background: rgba(0,82,204,0.08); color: var(--accent);
+  }
+  .pc-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px; font-weight: 700; color: var(--ink);
+    margin-bottom: 12px; letter-spacing: -0.5px;
+  }
+  .pc-desc { font-size: 14px; color: var(--muted); line-height: 1.7; }
+  .pc-features { margin-top: 24px; display: flex; flex-direction: column; gap: 8px; }
+  .pc-feature { font-size: 13px; color: var(--ink2); display: flex; align-items: center; gap: 8px; }
+  .pc-feature::before { content: '✓'; color: var(--accent3); font-weight: 700; }
+  .pc-visual {
+    background: var(--paper);
+    border-radius: 10px;
+    padding: 24px;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .mini-chart { height: 80px; display: flex; align-items: flex-end; gap: 6px; }
+  .bar { flex: 1; background: var(--accent); border-radius: 3px 3px 0 0; opacity: 0.7; transition: opacity 0.2s; }
+  .bar:hover { opacity: 1; }
+
+  /* ─── TESTIMONIALS ─── */
+  .testimonials-bg {
+    background: var(--ink);
+    padding: 100px 0;
+    margin: 0;
+    max-width: 100%;
+  }
+  .testimonials-inner {
+    max-width: 1200px; margin: 0 auto; padding: 0 48px;
+  }
+  .testimonials-inner .section-title,
+  .testimonials-inner .section-label { color: rgba(255,255,255,0.9); }
+  .testimonials-inner .section-title em { color: #4d9fff; }
+  .testi-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 24px; margin-top: 56px;
+  }
+  .testi-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px; padding: 32px;
+  }
+  .testi-stars { color: #f59e0b; font-size: 13px; letter-spacing: 2px; margin-bottom: 16px; }
+  .testi-text { font-size: 14px; color: rgba(255,255,255,0.7); line-height: 1.8; font-style: italic; }
+  .testi-author { display: flex; align-items: center; gap: 12px; margin-top: 24px; }
+  .testi-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    display: grid; place-items: center;
+    font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: 13px; color: white;
+  }
+  .testi-name { font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.9); }
+  .testi-role { font-size: 12px; color: rgba(255,255,255,0.4); }
+
+  /* ─── PRICING ─── */
+  .pricing-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 24px; margin-top: 64px;
+  }
+  .pricing-card {
+    border: 1.5px solid var(--border);
+    border-radius: 16px; padding: 36px;
+    background: var(--surface);
+    transition: transform 0.2s;
+  }
+  .pricing-card:hover { transform: translateY(-4px); }
+  .pricing-card.popular {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .plan-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--muted); margin-bottom: 16px;
+  }
+  .pricing-card.popular .plan-name { color: rgba(255,255,255,0.5); }
+  .plan-price {
+    font-family: 'Syne', sans-serif;
+    font-size: 44px; font-weight: 800; letter-spacing: -2px;
+    line-height: 1; color: var(--ink);
+  }
+  .pricing-card.popular .plan-price { color: var(--paper); }
+  .plan-price sup { font-size: 20px; vertical-align: top; margin-top: 8px; display: inline-block; }
+  .plan-price span { font-size: 16px; font-weight: 400; opacity: 0.5; }
+  .plan-desc { font-size: 13px; color: var(--muted); margin: 12px 0 28px; line-height: 1.6; }
+  .pricing-card.popular .plan-desc { color: rgba(255,255,255,0.5); }
+  .plan-features { display: flex; flex-direction: column; gap: 10px; margin-bottom: 32px; }
+  .plan-feature {
+    font-size: 13px; color: var(--ink2);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .pricing-card.popular .plan-feature { color: rgba(255,255,255,0.75); }
+  .plan-feature::before { content: '→'; color: var(--accent3); }
+  .pricing-card.popular .plan-feature::before { color: #4d9fff; }
+
+  /* ─── CTA SECTION ─── */
+  .cta-section {
+    max-width: 1200px; margin: 0 auto;
+    padding: 0 48px 120px;
+    position: relative; z-index: 1;
+  }
+  .cta-box {
+    background: var(--accent);
+    border-radius: 20px;
+    padding: 80px;
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 48px;
+    overflow: hidden;
+    position: relative;
+  }
+  .cta-box::before {
+    content: 'AS';
+    position: absolute; right: -20px; top: -40px;
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: 240px; letter-spacing: -8px;
+    color: rgba(255,255,255,0.06);
+    line-height: 1;
+    pointer-events: none;
+  }
+  .cta-text h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 42px; font-weight: 800; letter-spacing: -1.5px;
+    color: white; line-height: 1.1; max-width: 12ch;
+  }
+  .cta-text p { font-size: 16px; color: rgba(255,255,255,0.7); margin-top: 16px; line-height: 1.7; }
+  .cta-actions { display: flex; flex-direction: column; gap: 12px; flex-shrink: 0; }
+  .btn-white {
+    background: white; color: var(--accent);
+    padding: 14px 32px; border-radius: 8px;
+    font-size: 15px; font-weight: 500;
+    text-decoration: none; white-space: nowrap;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+  .btn-ghost-w {
+    color: rgba(255,255,255,0.8); background: transparent;
+    padding: 14px 24px; border-radius: 8px;
+    font-size: 14px; text-decoration: none; text-align: center;
+    border: 1px solid rgba(255,255,255,0.25);
+    transition: border-color 0.15s;
+  }
+  .btn-ghost-w:hover { border-color: rgba(255,255,255,0.6); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--ink);
+    padding: 64px 48px 40px;
+    position: relative; z-index: 1;
+  }
+  .footer-inner { max-width: 1200px; margin: 0 auto; }
+  .footer-top {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px; padding-bottom: 48px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .footer-brand { }
+  .footer-logo {
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 22px;
+    color: white; text-decoration: none; display: block; margin-bottom: 16px;
+  }
+  .footer-tagline { font-size: 14px; color: rgba(255,255,255,0.4); line-height: 1.7; max-width: 280px; }
+  .footer-col h5 {
+    font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.5); margin-bottom: 20px;
+  }
+  .footer-col a {
+    display: block; font-size: 14px; color: rgba(255,255,255,0.6);
+    text-decoration: none; margin-bottom: 10px; transition: color 0.15s;
+  }
+  .footer-col a:hover { color: white; }
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 32px; font-size: 13px; color: rgba(255,255,255,0.3);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    .hero, section { padding-left: 24px; padding-right: 24px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .process-wrap { grid-template-columns: 1fr; }
+    .process-visual { display: none; }
+    .products-grid { grid-template-columns: 1fr; }
+    .product-card.featured { grid-column: span 1; grid-template-columns: 1fr; }
+    .testi-grid { grid-template-columns: 1fr; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .cta-box { flex-direction: column; padding: 48px 36px; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .hero-metrics { flex-wrap: wrap; gap: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">
+    <span class="logo-mark">
+      <svg viewBox="0 0 16 16" fill="none">
+        <rect x="2" y="2" width="5" height="5" rx="1" fill="white"/>
+        <rect x="9" y="2" width="5" height="5" rx="1" fill="white" opacity="0.6"/>
+        <rect x="2" y="9" width="5" height="5" rx="1" fill="white" opacity="0.6"/>
+        <rect x="9" y="9" width="5" height="5" rx="1" fill="white"/>
+      </svg>
+    </span>
+    Anjul Software
+  </a>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#process">Process</a>
+    <a href="#products">Products</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#contact" class="nav-cta">Get Started</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">Software & Product Management Platform</div>
+  <h1>Build. Ship. <em>Scale.</em> Together.</h1>
+  <p class="hero-sub">Anjul Software unifies project management, service delivery, and product lifecycle in one intelligent workspace. From backlog to boardroom.</p>
+  <div class="hero-actions">
+    <a href="#contact" class="btn-primary">Start Free Trial <span>→</span></a>
+    <a href="#process" class="btn-outline">See How It Works</a>
+  </div>
+  <div class="hero-metrics">
+    <div class="metric-item">
+      <h3>4,800+</h3>
+      <p>Engineering teams</p>
+    </div>
+    <div class="metric-item">
+      <h3>99.98%</h3>
+      <p>Platform uptime</p>
+    </div>
+    <div class="metric-item">
+      <h3>3.2×</h3>
+      <p>Faster delivery cycles</p>
+    </div>
+    <div class="metric-item">
+      <h3>$240M</h3>
+      <p>Shipped product value</p>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-label">What We Offer</div>
+  <h2 class="section-title">Comprehensive <em>services</em> for modern teams</h2>
+  <p class="section-desc">Whether you're a startup shipping v1 or an enterprise managing 100 products, Anjul Software scales with you.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="sc-icon-bg"><span class="sc-icon">⚡</span></div>
+      <h3 class="sc-title">Project Management</h3>
+      <p class="sc-desc">Agile boards, sprint planning, burndown charts, and real-time team collaboration — all in one place.</p>
+      <a href="#" class="sc-link">Explore <span>→</span></a>
+    </div>
+    <div class="service-card">
+      <div class="sc-icon-bg"><span class="sc-icon">🛠</span></div>
+      <h3 class="sc-title">Service Delivery</h3>
+      <p class="sc-desc">SLA tracking, ticketing, escalation workflows, and client-facing dashboards that build trust at scale.</p>
+      <a href="#" class="sc-link">Explore <span>→</span></a>
+    </div>
+    <div class="service-card">
+      <div class="sc-icon-bg"><span class="sc-icon">🚀</span></div>
+      <h3 class="sc-title">Product Lifecycle</h3>
+      <p class="sc-desc">Roadmapping, OKRs, feature flags, release management, and user feedback loops — connected end to end.</p>
+      <a href="#" class="sc-link">Explore <span>→</span></a>
+    </div>
+    <div class="service-card">
+      <div class="sc-icon-bg"><span class="sc-icon">📊</span></div>
+      <h3 class="sc-title">Analytics & Insights</h3>
+      <p class="sc-desc">Custom dashboards, velocity tracking, DORA metrics, and AI-powered anomaly detection for engineers.</p>
+      <a href="#" class="sc-link">Explore <span>→</span></a>
+    </div>
+    <div class="service-card">
+      <div class="sc-icon-bg"><span class="sc-icon">🔗</span></div>
+      <h3 class="sc-title">Integrations</h3>
+      <p class="sc-desc">Connect with GitHub, Jira, Slack, Figma, Salesforce, and 150+ tools via native integrations and open API.</p>
+      <a href="#" class="sc-link">Explore <span>→</span></a>
+    </div>
+    <div class="service-card">
+      <div class="sc-icon-bg"><span class="sc-icon">🛡</span></div>
+      <h3 class="sc-title">Security & Compliance</h3>
+      <p class="sc-desc">SOC 2 Type II, GDPR, SSO, audit logs, and enterprise-grade access controls built into every plan.</p>
+      <a href="#" class="sc-link">Explore <span>→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="section-label">How It Works</div>
+  <h2 class="section-title">From idea to <em>impact</em> in record time</h2>
+  <div class="process-wrap">
+    <div class="process-steps">
+      <div class="step">
+        <span class="step-num">01</span>
+        <div class="step-content">
+          <h4>Define & Scope</h4>
+          <p>Capture requirements, set OKRs, define success metrics, and build your product roadmap with stakeholder input.</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-num">02</span>
+        <div class="step-content">
+          <h4>Plan Sprints</h4>
+          <p>Prioritize backlogs, estimate effort, assign ownership, and launch two-week sprints with automatic capacity planning.</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-num">03</span>
+        <div class="step-content">
+          <h4>Build & Track</h4>
+          <p>Real-time kanban boards, CI/CD pipeline visibility, blocking issue detection, and async standup summaries.</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-num">04</span>
+        <div class="step-content">
+          <h4>Ship & Monitor</h4>
+          <p>Feature flag releases, gradual rollouts, incident tracking, and automatic rollback triggers on anomaly detection.</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-num">05</span>
+        <div class="step-content">
+          <h4>Measure & Improve</h4>
+          <p>Retrospective analytics, NPS correlation, team velocity trends, and quarterly business reviews generated automatically.</p>
+        </div>
+      </div>
+    </div>
+    <div class="process-visual">
+      <p class="pv-label">Live Board — Sprint 14</p>
+      <div class="pv-cols">
+        <div class="pv-col">
+          <p class="pv-col-head">To Do</p>
+          <div class="pv-task blue"><div class="tname">Auth refactor</div><div class="tmeta">3 pts · @priya</div></div>
+          <div class="pv-task orange"><div class="tname">Dark mode</div><div class="tmeta">5 pts · @leo</div></div>
+        </div>
+        <div class="pv-col">
+          <p class="pv-col-head">In Progress</p>
+          <div class="pv-task blue"><div class="tname">API v2 docs</div><div class="tmeta">2 pts · @sam</div></div>
+          <div class="pv-task green"><div class="tname">Dashboard UI</div><div class="tmeta">8 pts · @aisha</div></div>
+        </div>
+        <div class="pv-col">
+          <p class="pv-col-head">Done</p>
+          <div class="pv-task green"><div class="tname">Webhooks</div><div class="tmeta">5 pts · @dev</div></div>
+          <div class="pv-task orange"><div class="tname">SSO setup</div><div class="tmeta">3 pts · @priya</div></div>
+        </div>
+      </div>
+      <div class="pv-progress" style="margin-top: 28px;">
+        <div class="prog-row"><span>Sprint velocity</span><span>42 / 55 pts</span></div>
+        <div class="prog-bar"><div class="prog-fill" style="width: 76%;"></div></div>
+        <div class="prog-row" style="margin-top: 16px;"><span>Bugs resolved</span><span>18 / 20</span></div>
+        <div class="prog-bar"><div class="prog-fill" style="width: 90%; background: #4caf8a;"></div></div>
+        <div class="prog-row" style="margin-top: 16px;"><span>Deploy readiness</span><span>94%</span></div>
+        <div class="prog-bar"><div class="prog-fill" style="width: 94%; background: #f59e0b;"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="products-header">
+    <div>
+      <div class="section-label">Our Products</div>
+      <h2 class="section-title">Purpose-built tools for every role</h2>
+    </div>
+    <a href="#" class="btn-outline">View All Products →</a>
+  </div>
+  <div class="products-grid">
+    <div class="product-card featured" style="--card-accent: #0052cc;">
+      <div>
+        <span class="pc-badge">Most Popular</span>
+        <h3 class="pc-title">Anjul Software Core</h3>
+        <p class="pc-desc">The complete project and product management suite for engineering and product teams. Covers the full SDLC from idea to production.</p>
+        <div class="pc-features">
+          <div class="pc-feature">Kanban, Scrum & SAFe frameworks</div>
+          <div class="pc-feature">Real-time collaborative planning</div>
+          <div class="pc-feature">Git, CI/CD & deploy integrations</div>
+          <div class="pc-feature">AI sprint summarization</div>
+          <div class="pc-feature">Custom fields & workflow automation</div>
+        </div>
+        <a href="#" class="btn-primary" style="margin-top: 28px; width: fit-content;">Explore Anjul Software Core →</a>
+      </div>
+      <div class="pc-visual">
+        <p style="font-size: 12px; color: var(--muted); margin-bottom: 12px; font-weight: 500;">Velocity — last 8 sprints</p>
+        <div class="mini-chart">
+          <div class="bar" style="height:45%"></div>
+          <div class="bar" style="height:60%"></div>
+          <div class="bar" style="height:52%"></div>
+          <div class="bar" style="height:70%"></div>
+          <div class="bar" style="height:65%"></div>
+          <div class="bar" style="height:80%"></div>
+          <div class="bar" style="height:88%"></div>
+          <div class="bar" style="height:95%"></div>
+        </div>
+        <div style="display: flex; justify-content: space-between; margin-top: 8px;">
+          <span style="font-size: 11px; color: var(--muted);">S7</span>
+          <span style="font-size: 11px; color: var(--muted);">S14</span>
+        </div>
+        <div style="margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border);">
+          <p style="font-size: 12px; color: var(--muted); margin-bottom: 8px;">Team throughput</p>
+          <p style="font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 700; color: var(--ink); letter-spacing: -1px;">+34% <span style="font-size: 14px; font-weight: 400; color: var(--accent3);">↑ this quarter</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="product-card" style="--card-accent: #e8410a;">
+      <span class="pc-badge" style="background: rgba(232,65,10,0.08); color: var(--accent2);">Service Teams</span>
+      <h3 class="pc-title">Anjul Software Service Desk</h3>
+      <p class="pc-desc">SLA-driven ticketing, escalation management, and customer portal — built for IT and operations teams.</p>
+      <div class="pc-features">
+        <div class="pc-feature">Multi-tier SLA management</div>
+        <div class="pc-feature">Customer-facing portal</div>
+        <div class="pc-feature">On-call scheduling</div>
+      </div>
+    </div>
+    <div class="product-card" style="--card-accent: #00a86b;">
+      <span class="pc-badge" style="background: rgba(0,168,107,0.08); color: var(--accent3);">Product Teams</span>
+      <h3 class="pc-title">Anjul Software Roadmap</h3>
+      <p class="pc-desc">Strategic product roadmapping with OKR alignment, customer feedback aggregation, and stakeholder reporting.</p>
+      <div class="pc-features">
+        <div class="pc-feature">Now / Next / Later roadmaps</div>
+        <div class="pc-feature">Feedback loop management</div>
+        <div class="pc-feature">Executive reporting</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<div class="testimonials-bg" id="customers">
+  <div class="testimonials-inner">
+    <div class="section-label" style="color: rgba(255,255,255,0.4);">Customer Stories</div>
+    <h2 class="section-title">Trusted by teams shipping <em>great</em> software</h2>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Anjul Software replaced five different tools for us. Our sprint velocity increased by 40% in the first quarter and cross-team visibility is finally a reality."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background: #185fa5;">AK</div>
+          <div>
+            <div class="testi-name">Arjun Kapoor</div>
+            <div class="testi-role">VP Engineering, Finova</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"The service desk product is exceptional. We reduced our average ticket resolution time from 36 hours to under 8 hours within two months of going live."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background: #639922;">SM</div>
+          <div>
+            <div class="testi-name">Sneha Mehta</div>
+            <div class="testi-role">Head of IT Ops, CloudPeak</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Finally a roadmap tool that actually connects to what engineers are building. Stakeholder alignment has never been easier for our product team."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background: #993556;">RP</div>
+          <div>
+            <div class="testi-name">Rohan Pillai</div>
+            <div class="testi-role">Chief Product Officer, Stacklane</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="section-label">Pricing</div>
+  <h2 class="section-title">Simple, transparent <em>plans</em></h2>
+  <p class="section-desc">No hidden fees. No per-feature paywalls. Cancel anytime.</p>
+  <div class="pricing-grid">
+    <div class="pricing-card">
+      <p class="plan-name">Starter</p>
+      <div class="plan-price"><sup>₹</sup>0<span>/mo</span></div>
+      <p class="plan-desc">Perfect for small teams and individual contributors getting started with agile delivery.</p>
+      <div class="plan-features">
+        <div class="plan-feature">Up to 5 team members</div>
+        <div class="plan-feature">3 active projects</div>
+        <div class="plan-feature">Basic kanban boards</div>
+        <div class="plan-feature">Community support</div>
+      </div>
+      <a href="#" class="btn-outline" style="width: 100%; text-align: center; justify-content: center;">Get Started Free</a>
+    </div>
+    <div class="pricing-card popular">
+      <p class="plan-name">Growth</p>
+      <div class="plan-price"><sup>₹</sup>1,499<span>/mo</span></div>
+      <p class="plan-desc">For scaling teams that need full agile tooling, integrations, and service desk capabilities.</p>
+      <div class="plan-features">
+        <div class="plan-feature">Unlimited members</div>
+        <div class="plan-feature">Unlimited projects</div>
+        <div class="plan-feature">Sprint planning + burndown</div>
+        <div class="plan-feature">Service Desk module</div>
+        <div class="plan-feature">50+ integrations</div>
+        <div class="plan-feature">Priority email support</div>
+      </div>
+      <a href="#contact" class="btn-white" style="width: 100%; text-align: center; justify-content: center;">Start 14-day Trial</a>
+    </div>
+    <div class="pricing-card">
+      <p class="plan-name">Enterprise</p>
+      <div class="plan-price" style="font-size: 32px; letter-spacing: -1px;">Custom</div>
+      <p class="plan-desc">For large organizations with advanced security, compliance, and dedicated success management needs.</p>
+      <div class="plan-features">
+        <div class="plan-feature">Everything in Growth</div>
+        <div class="plan-feature">SSO & SAML</div>
+        <div class="plan-feature">SOC 2 & GDPR controls</div>
+        <div class="plan-feature">Dedicated CSM</div>
+        <div class="plan-feature">SLA-backed uptime</div>
+        <div class="plan-feature">Custom contract & billing</div>
+      </div>
+      <a href="#contact" class="btn-outline" style="width: 100%; text-align: center; justify-content: center;">Contact Sales →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section" id="contact">
+  <div class="cta-box">
+    <div class="cta-text">
+      <h2>Ready to ship faster than ever?</h2>
+      <p>Join 4,800+ engineering teams who trust Anjul Software to plan, build, and deliver software at scale.</p>
+    </div>
+    <div class="cta-actions">
+      <a href="#" class="btn-white">Start Free Trial →</a>
+      <a href="#" class="btn-ghost-w">Schedule a Demo</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="footer-logo" href="#">Anjul Software</a>
+        <p class="footer-tagline">The unified workspace for software teams. Plan, build, ship, and measure — all in one place.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Product</h5>
+        <a href="#">Anjul Software Core</a>
+        <a href="#">Service Desk</a>
+        <a href="#">Roadmap</a>
+        <a href="#">Analytics</a>
+        <a href="#">Integrations</a>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <a href="#">About</a>
+        <a href="#">Careers</a>
+        <a href="#">Blog</a>
+        <a href="#">Press</a>
+        <a href="#">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h5>Resources</h5>
+        <a href="#">Documentation</a>
+        <a href="#">API Reference</a>
+        <a href="#">Community</a>
+        <a href="#">Status</a>
+        <a href="#">Security</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Anjul Software Technologies. All rights reserved.</span>
+      <span>Privacy · Terms · Cookies</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
